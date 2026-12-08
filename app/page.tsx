@@ -6,10 +6,10 @@ import WebbingSpider from "@/components/portfolio/WebbingSpider";
 export default function Home() {
   return (
     <main>
-      <WebbingSpider />
-      {/* <Navbar />
+      {/* <WebbingSpider /> */}
+      <Navbar />
       <CinematicHero />
-      <StoryScene /> */}
+      <StoryScene />
     </main>
   );
 }

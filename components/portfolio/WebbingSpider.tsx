@@ -22,10 +22,10 @@ type Spoke = {
 };
 
 const CENTER = 50;
-const SPOKE_ANGLE = -75;
+const SPOKE_ANGLE = 64;
 const LINE_COUNT = 4;
 const SPOKE_STEP = 45;
-const EDGE_RADIUS = 50;
+const EDGE_RADIUS = 1000;
 const SPOKE_GAP = 0.25;
 
 const SPOKE_COLOR = "#F15A36";
@@ -37,7 +37,7 @@ const SPOKE_COUNT = 8;
 const EPSILON = 1e-8;
 const CLEAN_SPOKE_ID = 2;
 
-const RADII = [3, 4.5, 6, 8, 10.5, 13.5, 17, 21, 25, 29, 33, 37, 41, 45, 48];
+const RADII = [3, 4.5, 6, 8, 10.5, 13.5, 17, 21, 25];
 
 function normalize(value: number): number {
   if (Math.abs(value) < EPSILON) return 0;
@@ -169,8 +169,8 @@ const WEBBING_PATHS = createWebbingPaths();
 
 export default function WebbingSpider({
   className = "",
-  spokeDuration = 2,
-  webbingDuration = 12,
+  spokeDuration = 1,
+  webbingDuration = 25,
   delay = 0,
 }: WebbingSpiderProps) {
   const svgRef = useRef<SVGSVGElement>(null);
@@ -333,7 +333,7 @@ export default function WebbingSpider({
           timeline.to(spider, {
             x: CENTER,
             y: CENTER,
-            duration: 0.8,
+            duration: 2,
             ease: "power2.inOut",
           });
         }

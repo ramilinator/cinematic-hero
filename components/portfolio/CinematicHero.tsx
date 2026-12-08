@@ -1,15 +1,7 @@
-"use client";
-
 import Image from "next/image";
-import { useLayoutEffect, useRef } from "react";
 import type { ReactNode } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDown, Layers3, Sparkles } from "lucide-react";
-import WebDroppingSpider from "@/components/portfolio/WebDroppingSpider";
-import SpiderWeb from "@/components/portfolio/SpiderWeb";
-
-gsap.registerPlugin(ScrollTrigger);
+import WebbingSpider from "@/components/portfolio/WebbingSpider";
 
 const technologies = [
   "React",
@@ -37,201 +29,19 @@ function SectionLabel({
 }
 
 export default function PortfolioHeroDark() {
-  const heroRef = useRef<HTMLElement>(null);
-
-  useLayoutEffect(() => {
-    const hero = heroRef.current;
-
-    if (!hero) return;
-
-    const ctx = gsap.context(() => {
-      const select = gsap.utils.selector(hero);
-
-      // Shared wrapper: moves the web and spider together.
-      const spiderEffects = hero.querySelector<HTMLElement>(
-        "[data-hero-spider-effects]",
-      );
-
-      // Portrait entrance and its separate parallax wrapper.
-      const portrait = select("[data-hero-portrait-visual]")[0] as
-        | HTMLElement
-        | undefined;
-
-      const portraitParallax = select("[data-hero-portrait-parallax]")[0] as
-        | HTMLElement
-        | undefined;
-
-      // The complete left and right text columns.
-      const leftText = select("[data-hero-left-text]")[0] as
-        | HTMLElement
-        | undefined;
-
-      const rightText = select("[data-hero-right-text]")[0] as
-        | HTMLElement
-        | undefined;
-
-      if (
-        !spiderEffects ||
-        !portrait ||
-        !portraitParallax ||
-        !leftText ||
-        !rightText
-      ) {
-        return;
-      }
-
-      // Calculate the starting offset relative to the hero.
-      // The effects start centered, then travel to their
-      // existing CSS position in the upper-left third.
-      const getCenterOffsetX = () => hero.clientWidth / 6;
-
-      const getCenterOffsetY = () => hero.clientHeight / 6;
-
-      // Initial state: centered web and spider at normal scale.
-      gsap.set(spiderEffects, {
-        x: getCenterOffsetX,
-        y: getCenterOffsetY,
-        scale: 0.75,
-        autoAlpha: 1,
-        transformOrigin: "50% 50%",
-        force3D: true,
-      });
-
-      // Initial portrait state.
-      gsap.set(portrait, {
-        autoAlpha: 0,
-        yPercent: 20,
-        scale: 0.9,
-        transformOrigin: "50% 50%",
-        force3D: true,
-      });
-
-      // Hide both text columns without removing them
-      // from the layout.
-      gsap.set(leftText, {
-        autoAlpha: 0,
-        x: -35,
-      });
-
-      gsap.set(rightText, {
-        autoAlpha: 0,
-        x: 35,
-      });
-
-      // Main scroll-controlled timeline.
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: hero,
-          start: "top top",
-          end: "+=180%",
-          pin: true,
-          scrub: 1,
-          invalidateOnRefresh: true,
-        },
-      });
-
-      // 1. Web + spider move together from center to upper-left.
-      // Web + spider move to the upper-left third while scaling down.
-      // Web and spider move and scale down while the portrait slides in.
-      tl.to(
-        spiderEffects,
-        {
-          x: 0,
-          y: 0,
-          scale: 0.35,
-          duration: 1.2,
-          ease: "power2.inOut",
-        },
-        0,
-      );
-
-      tl.fromTo(
-        portrait,
-        {
-          autoAlpha: 1,
-          x: () => hero.clientWidth,
-          yPercent: 5,
-          scale: 1,
-        },
-        {
-          autoAlpha: 1,
-          x: 0,
-          yPercent: 0,
-          scale: 1,
-          duration: 1.2,
-          ease: "power2.out",
-        },
-        0,
-      );
-
-      // 3. Left text appears after both animations finish.
-      tl.to(
-        leftText,
-        {
-          autoAlpha: 1,
-          x: 0,
-          duration: 0.6,
-          ease: "power2.out",
-        },
-        1.2,
-      );
-
-      // 4. Right text appears last.
-      tl.to(
-        rightText,
-        {
-          autoAlpha: 1,
-          x: 0,
-          duration: 0.6,
-          ease: "power2.out",
-        },
-        1.8,
-      );
-
-      // --------------------------------------------------
-      // PORTRAIT PARALLAX
-      // Keep this separate from the entrance animation.
-      // --------------------------------------------------
-
-      gsap.to(portraitParallax, {
-        yPercent: 100,
-        ease: "none",
-        scrollTrigger: {
-          trigger: hero,
-          start: "top top",
-          end: "+=180%",
-          scrub: 1,
-          invalidateOnRefresh: true,
-        },
-      });
-
-      // Recalculate the centered starting position when
-      // the viewport changes size.
-      ScrollTrigger.refresh();
-    }, hero);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
     <main
       id="home"
       className="relative isolate min-h-screen overflow-hidden bg-[#121516] text-[#F5F0E7] selection:bg-[#F15A36] selection:text-[#121516]"
     >
       <section
-        ref={heroRef}
         aria-label="Introduction"
         className="relative isolate mx-auto grid min-h-[100svh] w-full max-w-[1800px] grid-rows-[1fr_auto] overflow-hidden px-8 pt-[var(--navbar-height)] sm:px-12 md:px-16 lg:px-20 xl:px-24"
       >
         {/* SPIDER WEB + DROPPING SPIDER */}
 
-        <div
-          data-hero-spider-effects
-          className="pointer-events-none absolute inset-0 left-1/2 top-[33.3333%] z-10 h-[min(100vw,100svh)] w-[min(100vw,100svh)] max-w-none -translate-x-1/2 -translate-y-1/2 overflow-visible md:left-[33.3333%]"
-        >
-          <SpiderWeb className="absolute inset-0 h-full w-full overflow-visible" />
-
-          <WebDroppingSpider className="absolute inset-0 z-10 h-full w-full overflow-visible" />
+        <div className="pointer-events-none absolute inset-0 left-1/2 top-[33.3333%] z-10 h-[min(100vw,100svh)] w-[min(100vw,100svh)] max-w-none -translate-x-1/2 -translate-y-1/2 overflow-visible md:left-[33.3333%]">
+          <WebbingSpider className="absolute inset-0 z-10 h-full w-full overflow-visible" />
         </div>
 
         {/* MAIN HERO COMPOSITION */}
@@ -239,47 +49,27 @@ export default function PortfolioHeroDark() {
         <div className="relative z-20 grid min-h-[calc(100svh-var(--navbar-height))] min-h-[calc(100dvh-var(--navbar-height))] w-full grid-cols-1 items-center justify-center gap-8 pt-8 md:grid-cols-3 md:gap-8 md:pt-0 lg:gap-12 xl:gap-16">
           {/* LEFT: HEADLINE AND LABEL */}
 
-          <div
-            data-hero-left-text
-            className="relative z-30 order-1 flex w-full flex-col justify-start sm:pt-0 md:order-none md:col-start-1 md:row-start-1 md:min-h-[calc(100svh-var(--navbar-height))] md:items-start md:py-8 md:pr-8 md:text-left lg:pr-10"
-          >
+          <div className="relative z-30 order-1 flex w-full flex-col justify-start sm:pt-0 md:order-none md:col-start-1 md:row-start-1 md:min-h-[calc(100svh-var(--navbar-height))] md:items-start md:py-8 md:pr-8 md:text-left lg:pr-10">
             <div className="ml-2">
               <SectionLabel number="01">Independent web developer</SectionLabel>
             </div>
 
             <h1 className="mt-7 max-w-[480px] text-[clamp(2.8rem,6.4vw,6.5rem)] font-black uppercase leading-[0.9] tracking-[-0.075em]">
-              <span data-hero-ramil className="text-[#F5F0E7]">
-                BUILDING{" "}
-              </span>
+              <span className="text-[#F5F0E7]">BUILDING </span>
 
-              <span data-hero-aoanan className="text-[#F5F0E7]">
-                FOR THE{" "}
-              </span>
+              <span className="text-[#F5F0E7]">FOR THE </span>
 
-              <span data-hero-better className="text-[#F15A36]">
-                BETTER{" "}
-              </span>
+              <span className="text-[#F15A36]">BETTER </span>
 
-              <span data-hero-web className="text-[#F5F0E7]">
-                WEB.
-              </span>
+              <span className="text-[#F5F0E7]">WEB.</span>
             </h1>
           </div>
 
           {/* CENTER: PORTRAIT */}
 
-          <div
-            data-hero-portrait
-            className="pointer-events-none relative z-10 order-3 mx-auto flex h-[min(78vw,380px)] w-full max-w-[440px] shrink-0 items-end justify-center md:absolute md:inset-y-0 md:left-[66.6667%] md:order-none md:h-full md:w-[664px] md:max-w-none md:-translate-x-1/2"
-          >
-            <div
-              data-hero-portrait-parallax
-              className="absolute inset-x-0 bottom-0 h-full"
-            >
-              <div
-                data-hero-portrait-visual
-                className="absolute inset-x-0 bottom-0 z-10 mx-auto h-full w-full"
-              >
+          <div className="pointer-events-none relative z-10 order-3 mx-auto flex h-[min(78vw,380px)] w-full max-w-[440px] shrink-0 items-end justify-center md:absolute md:inset-y-0 md:left-[66.6667%] md:order-none md:h-full md:w-[664px] md:max-w-none md:-translate-x-1/2">
+            <div className="absolute inset-x-0 bottom-0 h-full">
+              <div className="absolute inset-x-0 bottom-0 z-10 mx-auto h-full w-full">
                 <Image
                   src="/images/profile.png"
                   alt="Ramil Aoanan, web developer"
@@ -294,14 +84,8 @@ export default function PortfolioHeroDark() {
 
           {/* RIGHT: INTRODUCTION */}
 
-          <div
-            data-hero-right-text
-            className="relative z-30 order-2 flex w-full flex-col justify-center sm:pt-0 md:order-none md:col-start-3 md:row-start-1 md:min-h-[calc(100svh-var(--navbar-height))] md:items-start md:justify-end md:py-8 md:pl-8 md:text-left lg:pl-10"
-          >
-            <p
-              data-hero-intro
-              className="max-w-[410px] pb-12 text-sm leading-7 text-[#A5A19A] sm:text-base sm:leading-8"
-            >
+          <div className="relative z-30 order-2 flex w-full flex-col justify-center sm:pt-0 md:order-none md:col-start-3 md:row-start-1 md:min-h-[calc(100svh-var(--navbar-height))] md:items-start md:justify-end md:py-8 md:pl-8 md:text-left lg:pl-10">
+            <p className="max-w-[410px] pb-12 text-sm leading-7 text-[#A5A19A] sm:text-base sm:leading-8">
               I&apos;m Ramil — a web developer who brings together thoughtful
               design, modern technology, and practical solutions to build
               meaningful digital experiences.
